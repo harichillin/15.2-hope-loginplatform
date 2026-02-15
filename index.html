@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Platform</title>
+    <script src="public/auth.js"></script>
+</head>
+<body>
+    <script>
+        // Redirect to login if not logged in, otherwise to dashboard
+        if (isLoggedIn()) {
+            window.location.href = 'public/dashboard.html';
+        } else {
+            window.location.href = 'public/login.html';
+        }
+    </script>
+</body>
+</html>

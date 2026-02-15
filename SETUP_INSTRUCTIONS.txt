@@ -1,0 +1,52 @@
+===========================================
+AUTHENTICATION PLATFORM - SETUP INSTRUCTIONS
+===========================================
+
+STEP 1: INSTALL NODE.JS
+------------------------
+1. Go to: https://nodejs.org/
+2. Download the LTS (Long Term Support) version
+3. Run the installer
+4. IMPORTANT: Make sure to check "Add to PATH" during installation
+5. Restart your computer or terminal after installation
+
+STEP 2: VERIFY INSTALLATION
+---------------------------
+Open a new terminal/PowerShell and run:
+    node --version
+    npm --version
+
+If both commands show version numbers, Node.js is installed correctly.
+
+STEP 3: START THE PLATFORM
+---------------------------
+Option A - Using the batch file (Windows):
+    Double-click "start.bat" in this folder
+
+Option B - Using command line:
+    1. Open terminal in this folder
+    2. Run: npm install
+    3. Run: npm start
+
+STEP 4: ACCESS THE APPLICATION
+-------------------------------
+1. Open your web browser
+2. Go to: http://localhost:3000
+3. You should see the login page
+
+TROUBLESHOOTING
+---------------
+- If you see "ERR_CONNECTION_REFUSED":
+  * Make sure the server is running (check terminal for "Server is running on http://localhost:3000")
+  * Make sure you're using port 3000 (http://localhost:3000)
+
+- If npm install fails:
+  * Make sure you have internet connection
+  * Try running as administrator
+
+- If node command not found:
+  * Node.js is not installed or not in PATH
+  * Reinstall Node.js and make sure to add to PATH
+  * Restart your terminal/computer
+
+===========================================

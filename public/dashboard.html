@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Auth Platform</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="dashboard-card">
+            <div class="dashboard-header">
+                <h1>Welcome to Your Dashboard</h1>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+            
+            <div class="user-info">
+                <h2>User Information</h2>
+                <div id="userDetails" class="user-details">
+                    <p><strong>Loading...</strong></p>
+                </div>
+            </div>
+            
+            <div class="protected-content">
+                <h2>Protected Content</h2>
+                <p>This page is only accessible after successful login. Your session is active and secure.</p>
+                <div class="info-box">
+                    <p>✅ You are authenticated</p>
+                    <p>✅ Your session is valid</p>
+                    <p>✅ This content is protected</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        // Check authentication status
+        if (!requireAuth()) {
+            // Redirect will happen in requireAuth, exit early
+            // (requireAuth redirects to login.html if not authenticated)
+        } else {
+
+            // Display user information
+            const user = getCurrentUser();
+            if (user) {
+                const userDetails = document.getElementById('userDetails');
+                userDetails.innerHTML = `
+                    <p><strong>Username:</strong> ${user.username}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>Account Created:</strong> ${new Date(user.createdAt).toLocaleDateString()}</p>
+                `;
+            } else {
+                window.location.href = 'login.html';
+            }
+
+            // Logout functionality
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                logout();
+                window.location.href = 'login.html';
+            });
+        }
+    </script>
+</body>
+</html>
